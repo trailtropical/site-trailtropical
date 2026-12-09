@@ -335,6 +335,11 @@
     <script>
       var HOTMART_BASE = "https://clkdmg.site/pay/corredor-sem-dor";
 
+      // Guarda a origem do anúncio nesta aba (para o checkout, mesmo se a página for recarregada sem os parâmetros).
+      try {
+        if (/[?&](ad_id|utm_source)=/.test(window.location.search)) sessionStorage.setItem("tt_origem", window.location.search.slice(1));
+      } catch(e) {}
+
       function handleCheckout(event) {
         event.preventDefault();
         var anchor = event.currentTarget;
@@ -372,6 +377,29 @@
             }
           }
         }
+
+        // UTMs com os IDs do anúncio para o meu-utm-tracker: a Guru só guarda utm_* (sck e xcod não voltam
+        // na API). Formato "Nome|ID", o mesmo da Utmify. Usa a URL da página ou, se recarregou sem ela, a
+        // última origem guardada nesta aba.
+        try {
+          var p = pageParams;
+          if (!p.has("ad_id") && !p.has("utm_source")) {
+            p = new URLSearchParams(sessionStorage.getItem("tt_origem") || "");
+          }
+          var comId = function(nome, id) { return id ? (nome ? nome + "|" + id : id) : nome; };
+          var utms = {
+            utm_source: p.get("utm_source"),
+            utm_medium: comId(p.get("utm_medium"), p.get("adset_id")),
+            utm_campaign: comId(p.get("utm_campaign"), p.get("campaign_id")),
+            utm_content: comId(p.get("utm_content"), p.get("ad_id")),
+            utm_term: p.get("utm_term") || p.get("utm_source")
+          };
+          Object.keys(utms).forEach(function(k) {
+            if (utms[k] && finalUrl.indexOf(k + "=") === -1) {
+              finalUrl += (finalUrl.indexOf("?") === -1 ? "?" : "&") + k + "=" + encodeURIComponent(utms[k]);
+            }
+          });
+        } catch(e) {}
 
         // Always add xcod with user_id if not already present
         if (finalUrl.indexOf("xcod=") === -1) {
