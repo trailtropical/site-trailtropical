@@ -28,9 +28,15 @@
     .vivo li { margin-bottom:4px; color:var(--soft); }
     .cartao h3 { text-wrap:balance; }
     .zap h3 { color:var(--or2); }
-    .conversa { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; font-size:15px; line-height:1.4; }
-    .conversa span { align-self:flex-start; max-width:84%; padding:10px 14px; border-radius:16px 16px 16px 5px; background:rgba(255,255,255,.12); color:#fff; }
-    .conversa .eu { align-self:flex-end; border-radius:16px 16px 5px 16px; background:#1F5B45; }
+    /* moldura clara: separa a "tela" da conversa do resto do cartão */
+    .tela { overflow:hidden; margin:0 auto 22px; border-radius:18px; border:5px solid #05090E; box-shadow:0 0 0 1px rgba(255,255,255,.2),0 12px 28px rgba(0,0,0,.4); max-width:420px; }
+    .barra { display:flex; align-items:center; gap:10px; padding:8px 12px; background:#075E54; font:600 15px/1.2 var(--f-txt); }
+    .barra b { color:#fff; font-weight:600; }
+    .barra img { width:34px; height:34px; border-radius:50%; object-fit:cover; }
+    .conversa { display:flex; flex-direction:column; gap:6px; padding:16px 12px 18px; background:#EFE7DC url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22 viewBox=%220 0 150 150%22 fill=%22none%22 stroke=%22%23C9BBA8%22 stroke-width=%221.500%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.75%22%3E%3Cpath d=%22M10 26c4 0 7-3 8-8l7 5c4 2 9 2 10 6v3H10zM16 32h12%22/%3E%3Ccircle cx=%2266%22 cy=%2222%22 r=%229%22/%3E%3Cpath d=%22M66 17v5l4 2M63 10h6%22/%3E%3Cpath d=%22M112 30c-6-5-10-8-10-12 0-3 2-5 5-5 2 0 4 1 5 3 1-2 3-3 5-3 3 0 5 2 5 5 0 4-4 7-10 12z%22/%3E%3Cpath d=%22M14 74l12-20 8 12 4-6 9 14zM23 60l3 2 3-3%22/%3E%3Crect x=%2274%22 y=%2250%22 width=%2213%22 height=%2222%22 rx=%223%22/%3E%3Cpath d=%22M79 68h3%22/%3E%3Cpath d=%22M112 72c0-10 14-8 14-17a7 7 0 0 0-14 0c0 9 14 7 14 17%22/%3E%3Cpath d=%22M20 98h7v18h-7zM22 98v-4h3v4M20 105h7%22/%3E%3Cpath d=%22M58 116l5-13 6 9 5-14 5 10h6%22/%3E%3Cpath d=%22M118 98l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z%22/%3E%3Cpath d=%22M44 136h10M98 136c4-6 8 6 12 0s8 6 12 0%22/%3E%3Ccircle cx=%2250%22 cy=%2288%22 r=%222%22/%3E%3Ccircle cx=%2298%22 cy=%2292%22 r=%222%22/%3E%3Ccircle cx=%22140%22 cy=%22128%22 r=%222%22/%3E%3Ccircle cx=%2246%22 cy=%2244%22 r=%222%22/%3E%3Ccircle cx=%22142%22 cy=%2244%22 r=%222%22/%3E%3C/svg%3E") 0 0/150px; }
+    .conversa p { align-self:flex-start; max-width:86%; margin:0; padding:7px 10px 6px; border-radius:3px 10px 10px 10px; background:#fff; box-shadow:0 1px 1px rgba(0,0,0,.16); color:#111B21; font-size:15px; line-height:1.35; }
+    .conversa .eu { align-self:flex-end; margin-bottom:4px; border-radius:10px 3px 10px 10px; background:#D9FDD3; }
+    .conversa small { float:right; display:inline-flex; align-items:center; gap:3px; margin:5px 0 0 10px; font-size:11px; line-height:1.3; color:#5B6B74; }
     .foto { position:relative; overflow:hidden; display:flex; align-items:center; min-height:210px; }
     .foto > div { margin-right:42%; }
     .foto p { margin:0; }
@@ -42,14 +48,19 @@
     main .valores li::before { content:none; }
     .valores b { flex:none; color:#fff; font-weight:600; font-variant-numeric:tabular-nums; }
     main .valores .soma { color:#fff; font-weight:600; }
+    main .valores .soma { display:flex; align-items:center; margin:8px -10px 6px; padding:16px 14px; border:0; border-radius:16px; background:rgba(255,176,103,.13); font-size:1.05rem; }
+    .valores .soma span { color:#fff; }
+    .valores .soma b { font:800 clamp(1.75rem,8vw,2.2rem)/1 var(--f-tit); letter-spacing:-.03em; color:var(--or2); }
     .oferta { margin-top:12px; }
+    .oferta .cheio { align-items:center; margin-bottom:14px; padding-bottom:16px; border-bottom:1px solid var(--borda); color:#fff; font-weight:600; line-height:1.35; }
+    .oferta .cheio b { font:800 clamp(1.75rem,8vw,2.2rem)/1 var(--f-tit); letter-spacing:-.03em; }
     .oferta .conta { display:flex; justify-content:space-between; gap:16px; margin:0 0 8px; }
     .oferta .conta b { color:#fff; font-weight:600; white-space:nowrap; }
     .oferta .preco { margin:20px 0 6px; font:800 clamp(3rem,14vw,4.2rem)/1 var(--f-tit); letter-spacing:-.035em; color:#fff; }
     .oferta .preco small { display:block; margin-bottom:10px; font:600 1rem/1.3 var(--f-txt); letter-spacing:0; color:var(--or2); }
     .oferta .botao { margin-top:20px; }
     .duvida { display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:12px; font-weight:600; }
-    @media (min-width:640px) { .foto { min-height:290px; } .foto > div { margin-right:34%; } .anal { width:30%; } .foco .zap .conversa { max-width:440px; } .topoacao { display:inline-flex; padding:12px 20px 12px 28px; } }
+    @media (min-width:640px) { .foto { min-height:290px; } .foto > div { margin-right:34%; } .anal { width:30%; } }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
@@ -65,18 +76,23 @@
       <img src="https://media.base44.com/images/public/6a39f02b1c5bc71f3c0af38d/f3b1026eb_Captura_de_tela_2026-02-23_122818.png" alt="" width="52" height="52">
       <p class="meta">Nathan Gossenheimer<br>Quiropraxista (ABQ 1210)</p>
     </div>
-    <a class="botao topoacao" href="#valor">Ver o valor para alunos</a>
-
-    <h2>O principal são os encontros e o WhatsApp</h2>
-    <div class="foco">
-      <section class="cartao vivo"><span class="n" aria-hidden="true">4</span><div><h3>encontros ao vivo por vídeo</h3><p>Só você e eu, um por mês, com até 60 minutos. Em cada encontro, a gente:</p><ul><li>avalia a sua evolução;</li><li>ajusta os exercícios;</li><li>corrige a sua técnica;</li><li>planeja os próximos passos.</li></ul></div></section>
-      <section class="cartao zap"><div class="conversa" aria-hidden="true"><span class="eu">Senti um incômodo nesse exercício.</span><span>Me manda um vídeo fazendo. Se precisar, a gente troca.</span></div><h3>WhatsApp direto, com prioridade</h3><p>Sentiu alguma coisa? Manda mensagem. Eu vou alterando os exercícios ao longo dos 4 meses: troco o que incomodou e acrescento outros quando faz sentido.</p></section>
-    </div>
 
     <h2>Antes de tudo, entender o que está acontecendo</h2>
-    <p>Quanto melhor o diagnóstico do seu movimento, mais certeiro fica o plano. Por isso o programa começa com três olhares sobre o seu caso.</p>
+    <p>Quanto melhor o diagnóstico do seu movimento, mais certeiro fica o plano. Por isso, eu olho o seu caso de perto do começo ao fim.</p>
     <div class="foco">
+      <section class="cartao vivo"><span class="n" aria-hidden="true">4</span><div><h3>encontros ao vivo por vídeo</h3><p>Só você e eu, um por mês, com até 60 minutos. Em cada encontro, a gente:</p><ul><li>avalia a sua evolução;</li><li>ajusta os exercícios;</li><li>corrige a sua técnica;</li><li>planeja os próximos passos.</li></ul></div></section>
       <section class="cartao foto"><div><h3>Análise da sua corrida em vídeo</h3><p>Vejo a sua postura, o impacto e a eficiência, e explico o que melhorar.</p></div><svg class="anal" viewBox="0 0 400 561" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Homem correndo, visto de lado, com o ombro, o quadril, os joelhos e os tornozelos marcados"><image href="/acompanhamento-aluno/corrida.jpg" width="400" height="561"/><rect width="400" height="561" fill="#0B1724" opacity=".18"/><path d="M148 115L164 267L101 371L85 502M164 267L206 386L335 419" fill="none" stroke="#FF6A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" stroke="#FF6A1A" stroke-width="6"><circle cx="148" cy="115" r="9"/><circle cx="164" cy="267" r="9"/><circle cx="101" cy="371" r="9"/><circle cx="85" cy="502" r="9"/><circle cx="206" cy="386" r="9"/><circle cx="335" cy="419" r="9"/></g></svg></section>
+      <section class="cartao zap">
+        <!-- ilustração de uma conversa (não é um print real) -->
+        <div class="tela" aria-hidden="true">
+          <div class="barra"><img src="https://media.base44.com/images/public/6a39f02b1c5bc71f3c0af38d/f3b1026eb_Captura_de_tela_2026-02-23_122818.png" alt="" width="34" height="34"><b>Nathan</b></div>
+          <div class="conversa">
+            <p class="eu">Senti um incômodo nesse exercício. O que eu faço?<small>08:12 <svg viewBox="0 0 18 11" width="16" height="10" fill="none" stroke="#53BDEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3.500 3.500L11 2M8 9l.5.5L16 2"/></svg></small></p>
+            <p>Me manda um vídeo fazendo.<small>08:15</small></p>
+            <p>Se precisar, a gente troca.<small>08:15</small></p>
+          </div>
+        </div>
+        <h3>WhatsApp direto, com prioridade</h3><p>Sentiu alguma coisa? Manda mensagem. Eu vou alterando os exercícios ao longo dos 4 meses: troco o que incomodou e acrescento outros quando faz sentido.</p></section>
       <section class="cartao"><h3>Conversa inicial completa</h3><p>As suas dores, o seu histórico de treino e as suas limitações.</p></section>
       <section class="cartao"><h3>Avaliação da postura e dos movimentos</h3><p>Por fotos e vídeos, para achar compensações, desalinhamentos e pontos de sobrecarga.</p></section>
     </div>
@@ -94,7 +110,7 @@
     <p>O programa junta serviços que eram oferecidos separados na clínica. Um por um, eles custariam:</p>
     <section class="cartao valores"><ul><li><span>4 encontros individuais ao vivo</span><b>R$ 1.000</b></li><li><span>Análise da corrida em vídeo</span><b>R$ 300</b></li><li><span>Plano de exercícios com atualização mensal</span><b>R$ 300</b></li><li><span>Avaliação da postura e dos movimentos</span><b>R$ 250</b></li><li><span>Conversa inicial completa</span><b>R$ 200</b></li><li><span>Roteiro para antes e depois da prova</span><b>R$ 87</b></li><li><span>WhatsApp direto, com prioridade</span><b>Incluído</b></li><li><span>Conversas de revisão</span><b>Incluído</b></li><li><span>Ajuda se surgir uma dor inesperada</span><b>Incluído</b></li><li class="soma"><span>Total separado</span><b>R$ 2.137</b></li></ul></section>
     <section class="cartao oferta">
-      <p class="conta"><span>Programa completo, com o app</span><b>R$ 997</b></p>
+      <p class="conta cheio"><span>Programa completo, com o app</span><b>R$ 997</b></p>
       <p class="conta"><span>O app, que você já tem</span><b>− R$ 300</b></p>
       <p class="preco"><small>Para você, que já é aluno</small>R$ 697</p>
       <p>Menos do que os 4 encontros sozinhos. Dá para parcelar no cartão, com as taxas do parcelamento.</p>
