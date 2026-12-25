@@ -16,6 +16,7 @@ export const config = {
     '/lp-a', '/lp-a/', '/lp-a/index.html',
     '/lp-a-aberta', '/lp-a-aberta/', '/lp-a-aberta/index.html',
     '/acompanhamento-aluno', '/acompanhamento-aluno/:path*',
+    '/(.*%.*)', // endereço com letras em código (%61...): sem isto, a página fechada abria por fora
   ],
 };
 
@@ -70,7 +71,10 @@ async function paginaFechada(request: Request, url: URL) {
 
 export default async function middleware(request: Request) {
   const url = new URL(request.url);
-  if (url.pathname === FECHADA || url.pathname.startsWith(`${FECHADA}/`)) return paginaFechada(request, url);
+  let real = url.pathname;
+  try { real = decodeURIComponent(real); } catch { /* endereço malformado: segue como veio */ }
+  real = real.replace(/\/{2,}/g, '/').toLowerCase();
+  if (real === FECHADA || real.startsWith(`${FECHADA}/`)) return paginaFechada(request, url);
 
   const caminho = url.pathname
     .toLowerCase()
