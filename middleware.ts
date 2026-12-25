@@ -27,6 +27,8 @@ export const config = {
    A chave ACOMP_SEGREDO fica nas variáveis da Vercel e do Supabase, nunca no código (repositório público).
    Sem a chave configurada, a página fica fechada para todos. */
 const FECHADA = '/acompanhamento-aluno';
+// Aberta por decisão do dono (25/dez/2026): quem tem o link entra. Para voltar a fechar, trocar para true.
+const TRANCA_LIGADA = false;
 const DIAS_COOKIE = 30;
 const agora = () => Math.floor(Date.now() / 1000);
 const chave = (segredo: string) =>
@@ -74,7 +76,7 @@ export default async function middleware(request: Request) {
   let real = url.pathname;
   try { real = decodeURIComponent(real); } catch { /* endereço malformado: segue como veio */ }
   real = real.replace(/\/{2,}/g, '/').toLowerCase();
-  if (real === FECHADA || real.startsWith(`${FECHADA}/`)) return paginaFechada(request, url);
+  if (TRANCA_LIGADA && (real === FECHADA || real.startsWith(`${FECHADA}/`))) return paginaFechada(request, url);
 
   const caminho = url.pathname
     .toLowerCase()
