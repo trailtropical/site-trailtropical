@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Página fechada: só abre pelo link assinado do app (ver middleware.ts). Não colocar no sitemap nem no robots.txt. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Acompanhamento individual · Corredor Sem Dor</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/marca.svg">
+  <meta name="theme-color" content="#0B1724">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="/assets/serra.css">
+  <style>
+    html { scroll-behavior:smooth; }
+    h1 { margin-top:clamp(36px,8vw,64px); }
+    .cartao h2, .cartao h3 { margin:0 0 8px; }
+    .cartao p { color:var(--soft); }
+    .foco { display:grid; gap:12px; margin-top:20px; }
+    .vivo { display:flex; gap:18px; align-items:flex-start; }
+    .vivo .n { flex:none; font:800 72px/.86 var(--f-tit); letter-spacing:-.03em; color:var(--or2); }
+    .vivo ul { margin:14px 0 0; }
+    .vivo li { margin-bottom:4px; color:var(--soft); }
+    .cartao h3 { text-wrap:balance; }
+    .zap h3 { color:var(--or2); }
+    .conversa { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; font-size:15px; line-height:1.4; }
+    .conversa span { align-self:flex-start; max-width:84%; padding:10px 14px; border-radius:16px 16px 16px 5px; background:rgba(255,255,255,.12); color:#fff; }
+    .conversa .eu { align-self:flex-end; border-radius:16px 16px 5px 16px; background:#1F5B45; }
+    .foto { position:relative; overflow:hidden; display:flex; align-items:center; min-height:210px; }
+    .foto > div { margin-right:42%; }
+    .foto p { margin:0; }
+    .anal { position:absolute; right:0; top:0; width:38%; height:100%; }
+    .valores { padding-top:10px; padding-bottom:10px; }
+    main .valores ul { margin:0; }
+    main .valores li { display:flex; justify-content:space-between; gap:16px; margin:0; padding:12px 0; border-top:1px solid var(--borda); line-height:1.4; color:var(--soft); }
+    main .valores li:first-child { border-top:0; }
+    main .valores li::before { content:none; }
+    .valores b { flex:none; color:#fff; font-weight:600; font-variant-numeric:tabular-nums; }
+    main .valores .soma { color:#fff; font-weight:600; }
+    .oferta { margin-top:12px; }
+    .oferta .conta { display:flex; justify-content:space-between; gap:16px; margin:0 0 8px; }
+    .oferta .conta b { color:#fff; font-weight:600; white-space:nowrap; }
+    .oferta .preco { margin:20px 0 6px; font:800 clamp(3rem,14vw,4.2rem)/1 var(--f-tit); letter-spacing:-.035em; color:#fff; }
+    .oferta .preco small { display:block; margin-bottom:10px; font:600 1rem/1.3 var(--f-txt); letter-spacing:0; color:var(--or2); }
+    .oferta .botao { margin-top:20px; }
+    .duvida { display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:12px; font-weight:600; }
+    @media (min-width:640px) { .foto { min-height:290px; } .foto > div { margin-right:34%; } .anal { width:30%; } .foco .zap .conversa { max-width:440px; } .topoacao { display:inline-flex; padding:12px 20px 12px 28px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <span class="marca"><img src="/assets/marca.svg" alt="" width="36" height="36">Corredor Sem Dor</span>
+  </header>
+
+  <main>
+    <h1>4 meses com alguém cuidando do seu caso</h1>
+    <p class="abre">O app já dá os exercícios para o que apareceu na sua avaliação. No acompanhamento individual, eu entro junto: vejo como você corre, converso com você ao vivo e ajusto o caminho conforme o seu corpo responde.</p>
+    <div class="assinatura">
+      <img src="https://media.base44.com/images/public/6a39f02b1c5bc71f3c0af38d/f3b1026eb_Captura_de_tela_2026-02-23_122818.png" alt="" width="52" height="52">
+      <p class="meta">Nathan Gossenheimer<br>Quiropraxista (ABQ 1210)</p>
+    </div>
+    <a class="botao topoacao" href="#valor">Ver o valor para alunos</a>
+
+    <h2>O principal são os encontros e o WhatsApp</h2>
+    <div class="foco">
+      <section class="cartao vivo"><span class="n" aria-hidden="true">4</span><div><h3>encontros ao vivo por vídeo</h3><p>Só você e eu, um por mês, com até 60 minutos. Em cada encontro, a gente:</p><ul><li>avalia a sua evolução;</li><li>ajusta os exercícios;</li><li>corrige a sua técnica;</li><li>planeja os próximos passos.</li></ul></div></section>
+      <section class="cartao zap"><div class="conversa" aria-hidden="true"><span class="eu">Senti um incômodo nesse exercício.</span><span>Me manda um vídeo fazendo. Se precisar, a gente troca.</span></div><h3>WhatsApp direto, com prioridade</h3><p>Sentiu alguma coisa? Manda mensagem. Eu vou alterando os exercícios ao longo dos 4 meses: troco o que incomodou e acrescento outros quando faz sentido.</p></section>
+    </div>
+
+    <h2>Antes de tudo, entender o que está acontecendo</h2>
+    <p>Quanto melhor o diagnóstico do seu movimento, mais certeiro fica o plano. Por isso o programa começa com três olhares sobre o seu caso.</p>
+    <div class="foco">
+      <section class="cartao foto"><div><h3>Análise da sua corrida em vídeo</h3><p>Vejo a sua postura, o impacto e a eficiência, e explico o que melhorar.</p></div><svg class="anal" viewBox="0 0 400 561" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Homem correndo, visto de lado, com o ombro, o quadril, os joelhos e os tornozelos marcados"><image href="/acompanhamento-aluno/corrida.jpg" width="400" height="561"/><rect width="400" height="561" fill="#0B1724" opacity=".18"/><path d="M148 115L164 267L101 371L85 502M164 267L206 386L335 419" fill="none" stroke="#FF6A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" stroke="#FF6A1A" stroke-width="6"><circle cx="148" cy="115" r="9"/><circle cx="164" cy="267" r="9"/><circle cx="101" cy="371" r="9"/><circle cx="85" cy="502" r="9"/><circle cx="206" cy="386" r="9"/><circle cx="335" cy="419" r="9"/></g></svg></section>
+      <section class="cartao"><h3>Conversa inicial completa</h3><p>As suas dores, o seu histórico de treino e as suas limitações.</p></section>
+      <section class="cartao"><h3>Avaliação da postura e dos movimentos</h3><p>Por fotos e vídeos, para achar compensações, desalinhamentos e pontos de sobrecarga.</p></section>
+    </div>
+
+    <h2>Como funciona</h2>
+    <ol>
+      <li><strong>Você preenche a ficha inicial.</strong> Ela chega logo depois da inscrição.</li>
+      <li><strong>A gente avalia o seu caso.</strong> Conversa inicial, postura e análise da corrida.</li>
+      <li><strong>Você recebe o seu plano.</strong> Os exercícios são ajustados para você e atualizados todo mês. Você continua treinando pelo app, com os vídeos no celular.</li>
+      <li><strong>Seguimos juntos por 4 meses.</strong> Um encontro ao vivo por mês e o WhatsApp entre um encontro e outro.</li>
+    </ol>
+    <p>Tem prova no caminho? Você também recebe um roteiro para antes da prova e outro para a recuperação.</p>
+
+    <h2 id="valor">Quanto custa</h2>
+    <p>O programa junta serviços que eram oferecidos separados na clínica. Um por um, eles custariam:</p>
+    <section class="cartao valores"><ul><li><span>4 encontros individuais ao vivo</span><b>R$ 1.000</b></li><li><span>Análise da corrida em vídeo</span><b>R$ 300</b></li><li><span>Plano de exercícios com atualização mensal</span><b>R$ 300</b></li><li><span>Avaliação da postura e dos movimentos</span><b>R$ 250</b></li><li><span>Conversa inicial completa</span><b>R$ 200</b></li><li><span>Roteiro para antes e depois da prova</span><b>R$ 87</b></li><li><span>WhatsApp direto, com prioridade</span><b>Incluído</b></li><li><span>Conversas de revisão</span><b>Incluído</b></li><li><span>Ajuda se surgir uma dor inesperada</span><b>Incluído</b></li><li class="soma"><span>Total separado</span><b>R$ 2.137</b></li></ul></section>
+    <section class="cartao oferta">
+      <p class="conta"><span>Programa completo, com o app</span><b>R$ 997</b></p>
+      <p class="conta"><span>O app, que você já tem</span><b>− R$ 300</b></p>
+      <p class="preco"><small>Para você, que já é aluno</small>R$ 697</p>
+      <p>Menos do que os 4 encontros sozinhos. Dá para parcelar no cartão, com as taxas do parcelamento.</p>
+      <a class="botao" id="comprar" href="https://clkdmg.site/pay/programa-de-acompanhamento-corredor-sem-dor?utm_source=app&amp;utm_medium=pagina-aluno&amp;utm_campaign=acompanhamento">Quero o acompanhamento</a>
+      <a class="duvida" target="_blank" rel="noopener" href="https://wa.me/5554991365259?text=Ol%C3%A1!%20Sou%20aluno%20do%20Corredor%20Sem%20Dor%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20acompanhamento%20individual.">Tirar dúvida no WhatsApp</a>
+    </section>
+
+    <h2>Perguntas comuns</h2>
+    <section class="cartao perguntas">
+      <h3>Preciso do acompanhamento para continuar no app?</h3><p>Não. O seu acesso ao app não muda. O acompanhamento é um serviço à parte, para quem quer alguém olhando junto.</p>
+      <h3>Preciso ir até a clínica?</h3><p>Não. Os encontros são por vídeo, e as avaliações são feitas com as fotos e os vídeos que você envia.</p>
+      <h3>E se aparecer uma dor no meio do caminho?</h3><p>Você me chama no WhatsApp e a gente decide o que fazer com o treino.</p>
+      <h3>Substitui uma consulta médica?</h3><p>Não. Se houver algum sinal que precise de exame ou de médico, eu vou orientar você a procurar um.</p>
+    </section>
+  </main>
+
+  <footer><p>Página exclusiva para alunos do Corredor Sem Dor.</p><p>Trail Tropical · CNPJ 68.420.244/0001-67</p></footer>
+</body>
+</html>
